@@ -1,0 +1,16 @@
+POST http://localhost:3000/courses
+Content-Type: application/json
+
+{
+  "title": "Palestra de Github"
+}
+
+
+###
+GET http://localhost:3000/courses
+
+
+###
+GET http://localhost:3000/courses/df825579-5262-45b4-b16c-49e05c6b7164
+
+
