@@ -1,64 +1,44 @@
-import fastify from 'fastify'
-import crypto from 'node:crypto'
+import fastify from 'fastify';
+import fastifySwagger from '@fastify/swagger';
+import fastifySwaggerUi from '@fastify/swagger-ui';
+import { ZodTypeProvider, serializerCompiler, validatorCompiler } from 'fastify-type-provider-zod';
 
-const server = fastify()
+import { getCoursesRoute } from './routes/get-courses.ts';
+import { getCourseByIdRoute } from './routes/get-course-by-id.ts';
+import { createCourseRoute } from './routes/create-course.ts';
 
-const courses = [
-  {id: crypto.randomUUID(), title: 'ECO01'},
-  {id: crypto.randomUUID(), title: 'ECO02'},
-  {id: crypto.randomUUID(), title: 'ECO03'},
-]
+const server = fastify().withTypeProvider<ZodTypeProvider>();
 
-type Params = {
-  id: string
-}
+// 🧪 Swagger setup
+await server.register(fastifySwagger, {
+  openapi: {
+    info: {
+      title: 'Cursos API',
+      description: 'Documentación de la API de cursos',
+      version: '1.0.0',
+    },
+  },
+});
 
-type Body = {
-  title: string
-}
+await server.register(fastifySwaggerUi, {
+  routePrefix: '/docs',
+  uiConfig: {
+    docExpansion: 'list',
+    deepLinking: false,
+  },
+});
 
-//GET Lista de charlas
+// 🛠️ Zod compilers
+server.setValidatorCompiler(validatorCompiler);
+server.setSerializerCompiler(serializerCompiler);
 
-server.get('/courses', (request, reply)=>{
-  reply.send(courses)
-})
+// 📦 Rutas
+await getCoursesRoute(server);
+await getCourseByIdRoute(server);
+await createCourseRoute(server);
 
-//GET Busca de charla por ID
-
-server.get('/courses/:id', (request,reply)=>{
-  const { id } = request.params as Params
-  const course = courses.find(c => c.id === id)
-
-  if(!courses) {
-    reply.code(400).send ({message: 'Curso no encontrado'})
-  } else {
-    reply.send(course)
-  }
-})
-
-//POST Crear un nuevo recurso
-
-server.post('/courses', async (request, reply)=>{
-  const {title} = request.body as Body
-
-  if(!title){
-    reply.code(400).send({message: 'Titulo obligatorio'})
-    return
-  }
-
-  const newCourse = {
-    id: crypto.randomUUID(),
-    title
-  }
-  courses.push(newCourse)
-  reply.code(201).send(newCourse)
-})
-
-//ON Server
-
-server.listen({port: 3000,
-  host:'0.0.0.0'
-}).then(()=>{
-  console.log('Http ON')
-})
-
+// 🚀 ON Server
+server.listen({ port: 3000, host: '0.0.0.0' }).then(() => {
+  console.log('Http ON: http://localhost:3000');
+  console.log('Swagger UI: http://localhost:3000/docs');
+});
