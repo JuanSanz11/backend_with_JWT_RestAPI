@@ -1,5 +1,5 @@
 
-# Swagger Docker Drizzle Node.js
+# Back end con APIS - Docker - Node.js - JWT
 
 Este proyecto es una API backend avanzada construida con Node.js, Fastify, Drizzle ORM y Docker. Incluye autenticación JWT, gestión de cursos, integración con base de datos y documentación con Swagger.
 
