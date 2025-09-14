@@ -1,8 +1,10 @@
+###
 POST http://localhost:3000/courses
 Content-Type: application/json
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhNjZhYTY1My0xZjExLTRkZGMtODA5Ny0wNDU4MWZjNTVkYjMiLCJyb2xlIjoibWFuYWdlciIsImlhdCI6MTc1NzcwNzE5NX0.5qEwacPzvmEuOFmdEvsnB6Dm0l8buO0Qmqo2nm1H2zI
 
 {
-  "title": "Palestra de Discord"
+  "title": "Palestra"
 }
 
 
@@ -14,3 +16,24 @@ GET http://localhost:3000/courses
 GET http://localhost:3000/courses/df825579-5262-45b4-b16c-49e05c6b7164
 
 
+###
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+  "name": "daniel",
+  "email": "daniel@email.com",
+  "password": "daniel",
+  "role": "manager"
+}
+
+###
+POST http://localhost:3000/sessions
+Content-Type: application/json
+
+{
+  "name": "daniel",
+  "email": "daniel@email.com",
+  "password": "daniel",
+  "role": "manager"
+}
